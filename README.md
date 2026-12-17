@@ -120,7 +120,9 @@ except PrismError as e:
 - Streaming uses server-sent events; `stream()` yields text deltas only.
 - The client is synchronous. Wrap it in a thread or `asyncio.to_thread` if you
   need it inside async code.
-- The model mirrors the language you write in: English in, English out.
+- The model mirrors the language you write in, and can slip into Hinglish even
+  for short English prompts. To pin it to English, send a system message:
+  `client.chat("Hi", system="Always answer in English.")`
 - No retries are done for you; catch `PrismAPIError` and retry on 429 or 5xx.
 
 ## License
